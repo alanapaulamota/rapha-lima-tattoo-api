@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin - Rapha Lima Tattoo</title>
+
+<!-- Bootstrap -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<!-- Google Fonts -->
+<link
+	href="https://fonts.googleapis.com/css2?family=Pompiere&family=Slegue+Spartan:wght@400;600&display=swap"
+	rel="stylesheet">
+
+<!-- Icons -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+	rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- CSS Customizado -->
+<link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+	<!-- Sidebar -->
+	<div class="sidebar">
+		<h2>Admin</h2>
+		<a href="#" class="active" data-section="resumo"><i
+			class="bi bi-speedometer2"></i> Resumo</a> <a href="#"
+			data-section="agendamentos"><i class="bi bi-calendar-check"></i>
+			Agendamentos</a> <a href="#" data-section="clientes"><i
+			class="bi bi-people"></i> Clientes</a> <a href="#"
+			data-section="pagamentos"><i class="bi bi-cash-stack"></i>
+			Pagamentos</a> <a href="#" data-section="tatuagens"><i
+			class="bi bi-pencil-square"></i> Tatuagens</a>
+	</div>
+
+	<!-- Main -->
+	<div class="main">
+		<h1>Dashboard Administrador</h1>
+
+		<!-- Seção Resumo -->
+		<div id="resumo" class="dashboard-section">
+			<div class="dashboard-cards">
+				<div class="card summary-card">
+					<i class="bi bi-people"></i>
+					<h3>Clientes</h3>
+					<div class="count" data-count="35">0</div>
+					<p>Total de clientes</p>
+				</div>
+				<div class="card summary-card">
+					<i class="bi bi-calendar-check"></i>
+					<h3>Agendamentos</h3>
+					<div class="count" data-count="12">0</div>
+					<p>Total de agendamentos</p>
+				</div>
+				<div class="card summary-card">
+					<i class="bi bi-cash-stack"></i>
+					<h3>Pagamentos</h3>
+					<div class="count" data-count="20">0</div>
+					<p>Total de pagamentos</p>
+				</div>
+				<div class="card summary-card">
+					<i class="bi bi-pencil-square"></i>
+					<h3>Tatuagens</h3>
+					<div class="count" data-count="50">0</div>
+					<p>Cadastradas</p>
+				</div>
+			</div>
+
+			<!-- Gráficos -->
+			<div class="charts-container mt-4">
+				<div class="chart-card">
+					<canvas id="chart-agendamentos"></canvas>
+				</div>
+				<div class="chart-card">
+					<canvas id="chart-clientes"></canvas>
+				</div>
+			</div>
+		</div>
+
+		<!-- Agendamentos -->
+		<div id="agendamentos" class="dashboard-section"
+			style="display: none;">
+			<h2>Agendamentos</h2>
+			<p>Lista de agendamentos futuros</p>
+			<!-- Aqui você pode adicionar tabela ou cards detalhados -->
+		</div>
+
+		<!-- Clientes -->
+		<div id="clientes" class="dashboard-section" style="display: none;">
+			<h2>Clientes</h2>
+			<p>Lista de clientes cadastrados</p>
+		</div>
+
+		<!-- Pagamentos -->
+		<div id="pagamentos" class="dashboard-section" style="display: none;">
+			<h2>Pagamentos</h2>
+			<p>Pagamentos realizados</p>
+		</div>
+
+		<!-- Tatuagens -->
+		<div id="tatuagens" class="dashboard-section" style="display: none;">
+			<h2>Tatuagens</h2>
+			<p>Tatuagens cadastradas</p>
+		</div>
+	</div>
+
+	<!-- JS Bootstrap -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- JS Customizado -->
+	<script src="assets/js/dashboard.js"></script>
+
+</body>
+</html>

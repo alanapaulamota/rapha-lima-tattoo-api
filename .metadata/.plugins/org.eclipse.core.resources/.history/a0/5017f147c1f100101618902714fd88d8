@@ -1,0 +1,25 @@
+/**
+ * Ajusta a altura dos cards de serviços para que todos fiquem iguais
+ * mantendo a responsividade e alinhamento visual.
+ */
+function equalizeServiceCards() {
+    const cards = document.querySelectorAll('.service-card');
+    if (!cards.length) return;
+
+    // Reset altura antes de calcular
+    cards.forEach(card => card.style.height = 'auto');
+
+    // Calcula altura máxima
+    let maxHeight = 0;
+    cards.forEach(card => {
+        const cardHeight = card.offsetHeight;
+        if (cardHeight > maxHeight) maxHeight = cardHeight;
+    });
+
+    // Aplica altura máxima a todos os cards
+    cards.forEach(card => card.style.height = maxHeight + 'px');
+}
+
+// Executa na carga da página e no resize
+window.addEventListener('load', equalizeServiceCards);
+window.addEventListener('resize', equalizeServiceCards);

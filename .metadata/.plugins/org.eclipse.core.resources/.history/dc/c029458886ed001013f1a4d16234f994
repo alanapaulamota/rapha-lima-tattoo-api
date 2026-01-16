@@ -1,0 +1,52 @@
+package com.example.tattoo.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
+import com.example.tattoo.exception.custom.ResourceNotFoundException;
+
+import com.example.tattoo.model.Appointment;
+import com.example.tattoo.repository.AppointmentRepository;
+
+@Service
+public class AppointmentService {
+
+	private final AppointmentRepository appointmentRepository;
+
+	public AppointmentService(AppointmentRepository appointmentRepository) {
+		this.appointmentRepository = appointmentRepository;
+	}
+
+	public List<Appointment> getAllAppointments() {
+		return appointmentRepository.findAll();
+	}
+
+	public Optional<Appointment> getAppointmentById(Long id) {
+		return appointmentRepository.findById(id);
+	}
+
+	public Appointment createAppointment(Appointment appointment) {
+		return appointmentRepository.save(appointment);
+	}
+
+	public Appointment updateAppointmentById(Long id, Appointment appointmentAtualizado) {
+		Optional<Appointment> appointmentExistente = appointmentRepository.findById(id);
+
+		if (appointmentExistente.isPresent()) {
+			Appointment u = appointmentExistente.get();
+			u.setDataHora(appointmentAtualizado.getDataHora());
+			u.setDescricao(appointmentAtualizado.getDescricao());
+			u.setStatus(appointmentAtualizado.getStatus());
+			return appointmentRepository.save(u);
+		} else {
+			return null;
+		}
+	}
+
+	public void deleteAppointmentById(Long id) {
+		appointmentRepository.deleteById(id);
+
+	}
+}

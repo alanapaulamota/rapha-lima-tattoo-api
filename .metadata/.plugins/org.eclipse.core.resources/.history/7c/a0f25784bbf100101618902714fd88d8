@@ -1,0 +1,154 @@
+/* -----------------------------
+   Geral
+------------------------------ */
+body {
+	font-family: 'Slegue Spartan', sans-serif;
+	background-color: #f8f9fa;
+	color: #353b45;
+	margin: 0;
+	padding: 0;
+	transition: background 0.3s, color 0.3s;
+}
+
+.container h1 {
+	font-family: 'Pompiere', cursive;
+	color: #482c44;
+	margin-bottom: 20px;
+}
+
+/* -----------------------------
+   Dark Mode
+------------------------------ */
+body.dark-mode {
+	background-color: #1c1c1e;
+	color: #fff;
+}
+
+body.dark-mode .table {
+	color: #fff;
+}
+
+body.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+	background-color: #2c2c2e;
+}
+
+body.dark-mode .table-striped tbody tr:nth-of-type(even) {
+	background-color: #383838;
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+	background-color: #484848;
+}
+
+body.dark-mode .btn-primary, body.dark-mode .btn-danger {
+	filter: brightness(0.9);
+}
+
+/* -----------------------------
+   Input de Pesquisa
+------------------------------ */
+#search {
+	max-width: 400px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+	transition: 0.3s;
+}
+
+#search:focus {
+	outline: none;
+	border-color: #482c44;
+	box-shadow: 0 0 5px rgba(72, 44, 68, 0.3);
+}
+
+/* -----------------------------
+   Botões
+------------------------------ */
+.btn {
+	font-weight: 600;
+	border-radius: 50px;
+	transition: 0.3s;
+}
+
+.btn-primary {
+	background-color: #482c44;
+	border: none;
+}
+
+.btn-primary:hover {
+	background-color: #f777e5; /* Rosa destacado no hover */
+	color: #fff;
+}
+
+.btn-danger {
+	background-color: #c0392b;
+	border: none;
+}
+
+.btn-danger:hover {
+	background-color: #a93226;
+}
+
+/* -----------------------------
+   Tabela
+------------------------------ */
+.table {
+	border-radius: 1rem;
+	overflow: hidden;
+	box-shadow: 0 8px 20px rgba(72, 44, 68, 0.1);
+}
+
+.table thead {
+	background-color: #482c44; /* Rosa escuro do layout */
+	color: #fff;
+}
+
+.table thead th {
+	font-weight: 600;
+}
+
+.table tbody tr:hover {
+	background-color: #f1f1f1;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+	background-color: #f9f9f9;
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+	background-color: #fff;
+}
+
+/* Status em cores diferentes */
+.table tbody tr td:nth-child(5) {
+	font-weight: 600;
+}
+
+.table tbody tr td:nth-child(5):contains( "Confirmado ") {
+	color: #482c44; /* cor principal */
+}
+
+.table tbody tr td:nth-child(5):contains( "Pendente ") {
+	color: #f777e5; /* cor rosa */
+}
+
+/* -----------------------------
+   Tabela Responsiva
+------------------------------ */
+.table-responsive {
+	overflow-x: auto;
+}
+
+/* -----------------------------
+   Ajustes para Mobile
+------------------------------ */
+@media ( max-width : 576px) {
+	#search {
+		width: 100%;
+		margin-bottom: 10px;
+	}
+	.btn {
+		width: 100%;
+		margin-bottom: 10px;
+	}
+}

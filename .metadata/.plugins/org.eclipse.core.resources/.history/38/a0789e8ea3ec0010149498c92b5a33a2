@@ -1,0 +1,57 @@
+package com.example.tattoo.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.tattoo.model.Client;
+import com.example.tattoo.repository.ClientRepository;
+
+@Service
+public class ClientService {
+
+	@Autowired
+	public ClientRepository clientRepository;
+
+	public ClientService(ClientRepository clientRepository) {
+		super();
+		this.clientRepository = clientRepository;
+	}
+
+	public List<Client> getAllClients() {
+		return clientRepository.findAll();
+	}
+
+	public Optional<Client> getClientById(Long id) {
+		return clientRepository.findById(id);
+	}
+
+	public Client createClient(Client client) {
+		return clientRepository.save(client);
+	}
+
+	public Client updateClientById(Long id, Client clientAtualizado) {
+		Optional<Client> ClientExistente = clientRepository.findById(id);
+
+		if (ClientExistente.isPresent()) {
+			Client u = ClientExistente.get();
+			u.setDataHora(clientAtualizado.getDataHora());
+			u.setEmail(clientAtualizado.getEmail());
+			u.setNome(clientAtualizado.getNome());
+			u.setTelefone(clientAtualizado.getTelefone());
+
+			return clientRepository.save(u);
+		} else
+
+		{
+			return null;
+		}
+	}
+
+	public void deleteClientById(Long id) {
+		clientRepository.deleteById(id);
+
+	}
+}

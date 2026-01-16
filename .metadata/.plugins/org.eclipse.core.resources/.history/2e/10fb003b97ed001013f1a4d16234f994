@@ -1,0 +1,87 @@
+/* -----------------------------
+   Geral
+------------------------------ */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0; padding: 0;
+  background: #fff; color: #353b45;
+  scroll-behavior: smooth;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* -----------------------------
+   Navbar
+------------------------------ */
+.navbar-custom {
+  background-color: #482c44;
+  font-family: 'Pompiere', cursive;
+}
+.navbar-brand { color: #fff; font-size: 2rem; }
+.nav-link { color: #fff; font-weight: 500; font-size: 1.1rem; margin-left: 1.5rem; }
+.nav-link:hover { color: #f777e5; }
+
+/* -----------------------------
+   Hero
+------------------------------ */
+.hero { position: relative; display: flex; justify-content: center; align-items: center; text-align: center; height: 100vh; background: url('assets/img/botanica-1.jpeg') center/cover no-repeat; }
+.hero-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(72,44,68,0.45); }
+.hero h1 { font-family: 'Pompiere', cursive; font-size: 4rem; color: #fff; z-index:1; }
+.hero p { font-size: 1.8rem; color: #fff; z-index:1; }
+.btn-accent { font-weight: 600; font-size: 1.2rem; padding:1rem 2.5rem; border-radius:50px; background:#f777e5; color:#fff; z-index:1; transition: all 0.3s; }
+.btn-accent:hover { background:#482c44; color:#fff; box-shadow:0 0 15px #f777e5; }
+
+/* -----------------------------
+   Serviços
+------------------------------ */
+.service-card {
+  background:#fff; border-radius:1rem; padding:2rem 1rem; text-align:center;
+  box-shadow:0 10px 25px rgba(72,44,68,0.15); transition: all 0.3s ease;
+}
+.service-card:hover { transform: translateY(-5px); box-shadow:0 15px 30px rgba(72,44,68,0.3); }
+.service-card h4 { font-family: 'Pompiere', cursive; font-size:1.6rem; color:#482c44; margin-bottom:0.75rem; }
+.service-card p { font-size:1.1rem; color:#353b45; }
+.service-icon { width:60px; transition: all 0.3s; }
+.service-card:hover .service-icon { transform: scale(1.2); }
+
+/* -----------------------------
+   Portfólio
+------------------------------ */
+.portfolio-filters li {
+  cursor:pointer; padding:0.5rem 1.5rem; border-radius:50px;
+  background:#fff; color:#353b45; font-weight:500; transition:0.3s;
+}
+.portfolio-filters li.filter-active, .portfolio-filters li:hover { background:#482c44; color:#fff; }
+
+.portfolio-item { position: relative; overflow:hidden; border-radius:0.75rem; box-shadow:0 8px 20px rgba(72,44,68,0.15); display:flex; justify-content:center; align-items:center; }
+.portfolio-item img { max-height:300px; object-fit:cover; transition: transform 0.3s ease; }
+.portfolio-item img:hover { transform: scale(1.05); box-shadow:0 10px 20px rgba(72,44,68,0.25); }
+
+/* Logo centralizada nos cards */
+.portfolio-item::after {
+  content: '';
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:60px; height:60px;
+  background:url('assets/img/tattoo_icon.png') center/contain no-repeat;
+  opacity:0.6; pointer-events:none;
+}
+
+/* -----------------------------
+   Contato
+------------------------------ */
+.contact p a { color:#482c44; font-weight:600; transition:0.3s; }
+.contact p a:hover { color:#f777e5; }
+
+/* -----------------------------
+   Footer
+------------------------------ */
+.footer-custom { background:#482c44; color:#fff; font-size:1.1rem; box-shadow:0 -3px 10px rgba(72,44,68,0.2); }
+
+/* -----------------------------
+   Responsividade
+------------------------------ */
+@media (max-width:991px){ .hero h1{font-size:3rem;} .hero p{font-size:1.4rem;} }
+@media (max-width:575px){ .hero h1{font-size:2rem;} .hero p{font-size:1.2rem;} .service-card h4{font-size:1.3rem;} .service-card p{font-size:1rem;} }

@@ -1,0 +1,109 @@
+const API_URL = "http://localhost:8080/clients"; // ajuste se necessário
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadClients();
+
+    const clientForm = document.getElementById("clientForm");
+    clientForm.addEventListener("submit", handleFormSubmit);
+});
+
+// Carrega clientes
+function loadClients() {
+    fetch(API_URL)
+        .then(res => {
+            if (!res.ok) throw new Error("Erro ao buscar clientes");
+            return res.json();
+        })
+        .then(data => renderClients(data))
+        .catch(error => console.error(error));
+}
+
+// Renderiza clientes na tabela
+function renderClients(clients) {
+    const tbody = document.getElementById("clientsTableBody");
+    tbody.innerHTML = "";
+
+    clients.forEach(client => {
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+            <td>${client.nome}</td>
+            <td>${client.telefone}</td>
+            <td>${client.email}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-secondary" onclick="editClient(${client.id})">Editar</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteClient(${client.id})">Excluir</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// Adicionar/editar cliente
+function handleFormSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const id = form.dataset.clientId;
+    const data = {
+        nome: form.nome.value,
+        telefone: form.telefone.value,
+        email: form.email.value
+    };
+
+    let method = "POST";
+    let url = API_URL;
+
+    if (id) {
+        method = "PUT";
+        url = `${API_URL}/${id}`;
+    }
+
+    fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+        .then(res => res.json())
+        .then(() => {
+            loadClients();
+            closeModal();
+        })
+        .catch(error => console.error(error));
+}
+
+// Editar cliente
+function editClient(id) {
+    fetch(`${API_URL}/${id}`)
+        .then(res => res.json())
+        .then(client => {
+            const form = document.getElementById("clientForm");
+            form.nome.value = client.nome;
+            form.telefone.value = client.telefone;
+            form.email.value = client.email;
+            form.dataset.clientId = client.id;
+
+            const modal = new bootstrap.Modal(document.getElementById("clientModal"));
+            modal.show();
+        })
+        .catch(error => console.error(error));
+}
+
+// Deletar cliente
+function deleteClient(id) {
+    if (!confirm("Tem certeza que deseja excluir este cliente?")) return;
+
+    fetch(`${API_URL}/${id}`, { method: "DELETE" })
+        .then(() => loadClients())
+        .catch(error => console.error(error));
+}
+
+// Fecha o modal e reseta o formulário
+function closeModal() {
+    const modalEl = document.getElementById("clientModal");
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    modal.hide();
+
+    const form = document.getElementById("clientForm");
+    form.reset();
+    delete form.dataset.clientId;
+}

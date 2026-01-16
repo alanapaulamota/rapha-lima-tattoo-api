@@ -1,0 +1,61 @@
+// -----------------------------
+// Sidebar Navigation
+// -----------------------------
+const sidebarLinks = document.querySelectorAll('.sidebar a[data-section]');
+const sections = document.querySelectorAll('.dashboard-section');
+
+sidebarLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        sections.forEach(sec => sec.style.display = 'none');
+        this.classList.add('active');
+        const sectionId = this.dataset.section;
+        document.getElementById(sectionId).style.display = 'grid';
+    });
+});
+
+// -----------------------------
+// Dark Mode Toggle
+// -----------------------------
+const darkModeToggle = document.getElementById('toggleDarkMode');
+darkModeToggle.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.body.classList.toggle('dark-mode');
+});
+
+// -----------------------------
+// Chart.js - Resumo Geral
+// -----------------------------
+const chartData = {
+    labels: ['Agendamentos', 'Clientes', 'Pagamentos', 'Tatuagens'],
+    datasets: [{
+        label: 'Quantidade',
+        data: [12, 35, 20, 50],
+        backgroundColor: '#482c44'
+    }]
+};
+
+const ctx = document.getElementById('dashboardChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: chartData,
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            title: {
+                display: true,
+                text: 'Resumo Geral do Dashboard',
+                font: { size: 20 }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 5 }
+            }
+        }
+    }
+});

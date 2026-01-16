@@ -1,0 +1,62 @@
+package com.example.Payment.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.tattoo.model.Payment;
+import com.example.tattoo.service.PaymentService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+public class PaymentController {
+
+	private final PaymentService PaymentService;
+
+	@RequestMapping("/Payments/home")
+	public String homePayment() {
+		return "api funcionando";
+	}
+
+	@PostMapping("/Payments")
+	public Payment salvar(@Valid @RequestBody Payment Payment) {
+		return PaymentService.createPayment(Payment);
+
+	}
+
+	@GetMapping("/Payments")
+	public List<Payment> buscarTodos() {
+		return PaymentService.getAllPayments();
+	}
+
+	@GetMapping("/Payments/{id}")
+	public Payment buscarPorId(@PathVariable Long id) {
+		return PaymentService.getPaymentById(id);
+	}
+
+	@PutMapping("/Payments/{id}")
+	public Payment atualizarPorId(@PathVariable Long id, @RequestBody Payment PaymentAtualizado) {
+		return PaymentService.updatePaymentById(id, PaymentAtualizado);
+	}
+
+	@DeleteMapping("/Payments/{id}")
+	public void deletePaymentById(@PathVariable Long id) {
+		PaymentService.deletePaymentById(id);
+	}
+
+	public PaymentService PaymentService() {
+		return PaymentService;
+	}
+
+}
+

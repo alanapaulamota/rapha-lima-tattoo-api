@@ -1,0 +1,39 @@
+// -----------------------------
+// Dark Mode
+// -----------------------------
+const darkToggle = document.getElementById('toggle-dark');
+darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});
+
+// -----------------------------
+// Colorir status
+// -----------------------------
+function colorStatus() {
+    const rows = document.querySelectorAll('#appointments-table tbody tr');
+    rows.forEach(row => {
+        const statusCell = row.cells[4]; // coluna Status
+        const status = statusCell.textContent.trim().toLowerCase();
+        if (status === 'confirmado') {
+            statusCell.style.color = '#482c44'; // cor principal
+        } else if (status === 'pendente') {
+            statusCell.style.color = '#f777e5'; // rosa
+        } else if (status === 'cancelado') {
+            statusCell.style.color = '#c0392b'; // vermelho
+        }
+    });
+}
+colorStatus();
+
+// -----------------------------
+// Pesquisa em tempo real
+// -----------------------------
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', () => {
+    const filter = searchInput.value.toLowerCase();
+    const rows = document.querySelectorAll('#appointments-table tbody tr');
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+    });
+});

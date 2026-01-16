@@ -1,0 +1,38 @@
+const API_URL = "http://localhost:8080/clients"; // ajuste se necessário
+
+document.addEventListener("DOMContentLoaded", () => {
+	loadClients();
+});
+
+function loadClients() {
+	fetch(API_URL)
+		.then(response => {
+			if (!response.ok) {
+				throw new Error("Erro ao buscar clientes");
+			}
+			return response.json();
+		})
+		.then(clients => renderClients(clients))
+		.catch(error => console.error(error));
+}
+
+function renderClients(clients) {
+	const tbody = document.querySelector("tbody");
+	tbody.innerHTML = "";
+
+	clients.forEach(client => {
+		const tr = document.createElement("tr");
+
+		tr.innerHTML = `
+			<td>${client.name}</td>
+			<td>${client.phone}</td>
+			<td>${client.email}</td>
+			<td>
+				<button class="btn btn-sm btn-outline-secondary">Editar</button>
+				<button class="btn btn-sm btn-outline-danger">Excluir</button>
+			</td>
+		`;
+
+		tbody.appendChild(tr);
+	});
+}

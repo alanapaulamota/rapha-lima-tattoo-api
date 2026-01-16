@@ -1,0 +1,53 @@
+1767834626375	Rename compilation unit 'userModel.java'
+1767834640853	Rename package 'controller'
+1767834670795	Copy compilation unit
+1767834674096	Copy compilation unit
+1767834684236	Rename compilation unit 'userService.java'
+1767834690682	Rename compilation unit 'userRepository.java'
+1767834715826	Delete element
+1767834719062	Delete element
+1767836096047	Encapsulate field 'userService, ...'
+1767837201285	Delete element
+1767837204673	Delete element
+1767837211435	Rename type 'ExceptionHandler2'
+1767838195611	Rename type 'ExceptionHandler'
+1767841040759	Delete element
+1767841287579	Delete element
+1767841309677	Rename package 'enums'
+1767841443688	Rename compilation unit 'AppointmentEnums.java'
+1767842886594	Rename package 'com.example.demo'
+1767842900436	Rename package 'com.example.demo.controller'
+1767842909175	Rename package 'com.example.demo.exception'
+1767842912919	Rename package 'com.example.demo.model'
+1767842917103	Rename package 'com.example.demo.model.enums'
+1767842921799	Rename package 'com.example.demo.repository'
+1767842925835	Rename package 'com.example.demo.service'
+1767842947470	Rename type 'DemoApplication'
+1767882107666	Delete element
+1767885305669	Encapsulate field 'clientService, ...'
+1767889442476	Rename resource 'metodo'
+1767889467136	Rename type 'StatusAppointment'
+1767889470989	Rename type 'StatusAp'
+1767889476434	Delete element
+1767889594987	Rename type 'Status'
+1767910544679	Rename type 'Tatuagem'
+1767981893026	Move compilation unit
+1767983967059	Move 'Craftivo' to 'static'
+1767983969549	Move 'Craftivo.zip' to 'static'
+1767984110758	Move 10 resources to 'static'
+1767984162763	Delete element
+1767986640989	Rename resource 'maquina-de-tatuagem.png'
+1767987323813	Rename resource 'fine_line.png'
+1767988187621	Delete element
+1767988894720	Rename resource 'fineline-2.jpeg'
+1767988912307	Rename resource 'fineline-3.jpeg'
+1767988915370	Rename resource 'fineline-2.jpeg'
+1767988925079	Rename resource 'fineline-4.jpeg'
+1767988933913	Rename resource 'fineline-5.jpeg'
+1767989089608	Rename resource 'fineline-3.jpeg'
+1767990351695	Move 'whatsapp.png' to 'icons'
+1767990362275	Move 'instagram.png' to 'icons'
+1767990369735	Move 'localizacao.png' to 'portfolio'
+1767990376853	Move 'localizacao.png' to 'icons'
+1767990749706	Delete element
+1767990768397	Rename resource 'WhatsApp Image 2026-01-09 at 16.55.20(1).jpeg'

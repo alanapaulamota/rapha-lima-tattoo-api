@@ -1,0 +1,57 @@
+package com.example.Payment.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.example.tattoo.model.Payment;
+import com.example.tattoo.repository.PaymentRepository;
+
+import jakarta.persistence.EntityNotFoundException;
+
+public class PaymentService {
+
+	public PaymentRepository PaymentRepository;
+
+	public PaymentService(PaymentRepository PaymentRepository) {
+		this.PaymentRepository = PaymentRepository;
+	}
+
+	public List<Payment> getAllPayments() {
+		return PaymentRepository.findAll();
+	}
+
+	public Payment getPaymentById(Long id) {
+		return PaymentRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Payment não encontrado com id: " + id));
+	}
+
+	public Payment createPayment(Payment Payment) {
+		return PaymentRepository.save(Payment);
+	}
+
+	public Payment updatePaymentById(Long id, Payment PaymentAtualizado) {
+		Optional<Payment> PaymentExistente = Optional.ofNullable(PaymentRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Paymente não encontrado com id: " + id)));
+		if (PaymentExistente.isPresent()) {
+			Payment u = PaymentExistente.get();
+			u.setNomeServico(PaymentAtualizado.getNomeServico());
+			u.setPreco(PaymentAtualizado.getPreco());
+			u.setDescricao(PaymentAtualizado.getDescricao());
+			u.setDuracaoEmMinutos(PaymentAtualizado.getDuracaoEmMinutos());
+
+			return PaymentRepository.save(u);
+		} else
+
+		{
+			return null;
+		}
+	}
+
+	public void deletePaymentById(Long id) {
+		if (!PaymentRepository.existsById(id)) {
+			throw new EntityNotFoundException("Payment não encontrado com id: " + id);
+		}
+		PaymentRepository.deleteById(id);
+	}
+
+}

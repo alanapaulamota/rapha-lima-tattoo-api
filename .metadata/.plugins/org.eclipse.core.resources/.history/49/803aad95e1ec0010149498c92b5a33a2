@@ -1,0 +1,5 @@
+package com.example.tattoo.service;
+
+public class PaymentService {
+
+}

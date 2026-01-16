@@ -1,0 +1,57 @@
+package com.example.tattoo.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.example.tattoo.model.Address;
+import com.example.tattoo.service.AddressService;
+
+import jakarta.validation.Valid;
+
+public class AddressController {
+
+	private final AddressService addressService;
+
+	@RequestMapping("/Addresss/home")
+	public String homeAddress() {
+		return "api funcionando";
+	}
+
+	@PostMapping("/Addresss")
+	public Address salvar(@Valid @RequestBody Address Address) {
+		return AddressService.createAddress(Address);
+
+	}
+
+	@GetMapping("/Addresss")
+	public List<Address> buscarTodos() {
+		return AddressService.getAllAddresss();
+	}
+
+	@GetMapping("/Addresss/{id}")
+	public Address buscarPorId(@PathVariable Long id) {
+		return AddressService.getAddressById(id).orElse(null);
+	}
+
+	@PutMapping("/Addresss/{id}")
+	public Address atualizarPorId(@PathVariable Long id, @RequestBody Address AddressAtualizado) {
+		return AddressService.updateAddressById(id, AddressAtualizado);
+	}
+
+	@DeleteMapping("/Addresss/{id}")
+	public void deleteAddressById(@PathVariable Long id) {
+		AddressService.deleteAddressById(id);
+	}
+
+	public AddressService AddressService() {
+		return AddressService;
+	}
+
+}

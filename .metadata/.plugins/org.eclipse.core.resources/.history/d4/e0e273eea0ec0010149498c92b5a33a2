@@ -1,0 +1,26 @@
+package com.example.tattoo.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.tattoo.model.Client;
+import com.example.tattoo.repository.ClientRepository;
+
+@Service
+public class ClientService {
+
+	@Autowired
+	public ClientRepository clientRepository;
+
+	public ClientService(ClientRepository clientRepository) {
+		super();
+		this.clientRepository = clientRepository;
+	}
+
+	public List<Client> getAllClients() {
+		return clientRepository.findAll();
+	}
+
+}

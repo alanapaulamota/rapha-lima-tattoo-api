@@ -1,0 +1,48 @@
+// Alterna seções do dashboard
+document.querySelectorAll('.sidebar a').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const sectionId = link.getAttribute('data-section');
+        const sections = document.querySelectorAll('.dashboard-section');
+        sections.forEach(sec => sec.style.display = 'none');
+
+        const target = document.getElementById(sectionId);
+        if (target) target.style.display = 'grid';
+
+        // Atualiza link ativo
+        document.querySelectorAll('.sidebar a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+    });
+});
+
+// Função genérica de animação de contagem
+function animateCount(id, target) {
+    let count = 0;
+    const interval = setInterval(() => {
+        count++;
+        document.getElementById(id).innerText = count;
+        if (count >= target) clearInterval(interval);
+    }, 50);
+}
+
+// Exemplo de inicialização de contadores (substituir por fetch do backend futuramente)
+const counters = [
+    { id: 'count-agendamentos', target: 12 },
+    { id: 'count-clientes', target: 35 },
+    { id: 'count-pagamentos', target: 20 },
+    { id: 'count-tatuagens', target: 50 }
+];
+
+counters.forEach(c => animateCount(c.id, c.target));
+
+// --- FUTURO: integração com backend ---
+// fetch('http://localhost:8080/dashboard')
+//   .then(resp => resp.json())
+//   .then(data => {
+//       animateCount('count-agendamentos', data.agendamentos);
+//       animateCount('count-clientes', data.clientes);
+//       animateCount('count-pagamentos', data.pagamentos);
+//       animateCount('count-tatuagens', data.tatuagens);
+//   })
+//   .catch(err => console.error(err));

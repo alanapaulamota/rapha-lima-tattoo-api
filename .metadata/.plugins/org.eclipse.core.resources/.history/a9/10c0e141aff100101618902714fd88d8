@@ -1,0 +1,92 @@
+const API_URL = "http://localhost:8080/clients";
+let editingClientId = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadClients();
+
+    // Abrir modal para criar ou editar
+    const clientModal = new bootstrap.Modal(document.getElementById("clientModal"));
+    const form = document.querySelector("#clientModal form");
+
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+        const clientData = {
+            nome: form.nome.value,
+            telefone: form.telefone.value,
+            email: form.email.value
+        };
+
+        if (editingClientId) {
+            // Atualizar cliente
+            fetch(`${API_URL}/${editingClientId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(clientData)
+            })
+                .then(res => res.json())
+                .then(() => {
+                    clientModal.hide();
+                    loadClients();
+                    alert("Cliente atualizado com sucesso!");
+                    editingClientId = null;
+                });
+        } else {
+            // Criar cliente
+            fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(clientData)
+            })
+                .then(res => res.json())
+                .then(() => {
+                    clientModal.hide();
+                    loadClients();
+                    alert("Cliente criado com sucesso!");
+                });
+        }
+    });
+});
+
+function renderClients(clients) {
+    const tbody = document.getElementById("clientsTableBody");
+    tbody.innerHTML = "";
+
+    clients.forEach(client => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+			<td>${client.nome}</td>
+			<td>${client.telefone}</td>
+			<td>${client.email}</td>
+			<td>
+				<button class="btn btn-sm btn-outline-secondary edit-btn" data-id="${client.id}">Editar</button>
+				<button class="btn btn-sm btn-outline-danger delete-btn" data-id="${client.id}">Excluir</button>
+			</td>
+		`;
+        tbody.appendChild(tr);
+    });
+
+    // Adiciona os eventos de editar e excluir
+    document.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+            const id = e.target.dataset.id;
+            const client = clients.find(c => c.id == id);
+            const form = document.querySelector("#clientModal form");
+            form.nome.value = client.nome;
+            form.telefone.value = client.telefone;
+            form.email.value = client.email;
+            editingClientId = id;
+            new bootstrap.Modal(document.getElementById("clientModal")).show();
+        });
+    });
+
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+            if (confirm("Deseja realmente excluir este cliente?")) {
+                const id = e.target.dataset.id;
+                fetch(`${API_URL}/${id}`, { method: "DELETE" })
+                    .then(() => loadClients())
+                    .catch(err => console.error(err));
+            }
+        });
+    });
+}

@@ -1,0 +1,122 @@
+const API_URL = "http://localhost:8080/clients";
+
+let clients = []; // Armazena os clientes carregados
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadClients();
+
+    // Listener do formulário do modal
+    document.querySelector("#clientModal form").addEventListener("submit", handleFormSubmit);
+});
+
+// Carrega clientes do backend
+function loadClients() {
+    fetch(API_URL)
+        .then(response => {
+            if (!response.ok) throw new Error("Erro ao buscar clientes");
+            return response.json();
+        })
+        .then(data => {
+            clients = data;
+            renderClients(clients);
+        })
+        .catch(console.error);
+}
+
+// Renderiza a tabela de clientes
+function renderClients(clients) {
+    const tbody = document.getElementById("clientsTableBody");
+    tbody.innerHTML = "";
+
+    clients.forEach(client => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+      <td>${client.nome}</td>
+      <td>${client.telefone}</td>
+      <td>${client.email}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-secondary" onclick="editClient(${client.id})">Editar</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteClient(${client.id})">Excluir</button>
+      </td>
+    `;
+        tbody.appendChild(tr);
+    });
+}
+
+// Abre modal para edição
+function editClient(id) {
+    const client = clients.find(c => c.id === id);
+    if (!client) return;
+
+    const modal = document.getElementById("clientModal");
+    modal.querySelector('input[name="nome"]').value = client.nome;
+    modal.querySelector('input[name="telefone"]').value = client.telefone;
+    modal.querySelector('input[name="email"]').value = client.email;
+
+    // Marca que é edição
+    modal.setAttribute("data-edit-id", id);
+
+    const bootstrapModal = new bootstrap.Modal(modal);
+    bootstrapModal.show();
+}
+
+// Trata submissão do formulário
+function handleFormSubmit(e) {
+    e.preventDefault();
+
+    const modal = document.getElementById("clientModal");
+    const clientId = modal.getAttribute("data-edit-id");
+
+    const data = {
+        nome: modal.querySelector('input[name="nome"]').value,
+        telefone: modal.querySelector('input[name="telefone"]').value,
+        email: modal.querySelector('input[name="email"]').value
+    };
+
+    if (clientId) {
+        // PUT para atualizar
+        fetch(`${API_URL}/${clientId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Erro ao atualizar cliente");
+                return res.json();
+            })
+            .then(updatedClient => {
+                loadClients();
+                modal.removeAttribute("data-edit-id");
+                bootstrap.Modal.getInstance(modal).hide();
+            })
+            .catch(console.error);
+    } else {
+        // POST para criar novo cliente
+        fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Erro ao criar cliente");
+                return res.json();
+            })
+            .then(newClient => {
+                loadClients();
+                bootstrap.Modal.getInstance(modal).hide();
+            })
+            .catch(console.error);
+    }
+}
+
+// Excluir cliente
+function deleteClient(id) {
+    if (!confirm("Tem certeza que deseja excluir este cliente?")) return;
+
+    fetch(`${API_URL}/${id}`, { method: "DELETE" })
+        .then(res => {
+            if (!res.ok) throw new Error("Erro ao excluir cliente");
+            loadClients();
+        })
+        .catch(console.error);
+}

@@ -1,0 +1,77 @@
+// -----------------------------
+// Seleção de Seções e Navegação
+// -----------------------------
+const sidebarLinks = document.querySelectorAll('.sidebar a');
+const sections = document.querySelectorAll('.dashboard-section');
+
+sidebarLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        // Remove active da sidebar
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+
+        // Mostra a seção correta
+        const target = link.getAttribute('data-section');
+        sections.forEach(section => {
+            if (section.id === target) {
+                section.style.display = 'grid';
+            } else {
+                section.style.display = 'none';
+            }
+        });
+    });
+});
+
+// -----------------------------
+// Animação dos contadores
+// -----------------------------
+function animateCounter(id, endValue, duration = 1500) {
+    const element = document.getElementById(id);
+    let start = 0;
+    const increment = endValue / (duration / 50);
+
+    const counter = setInterval(() => {
+        start += increment;
+        if (start >= endValue) {
+            element.innerText = endValue;
+            clearInterval(counter);
+        } else {
+            element.innerText = Math.floor(start);
+        }
+    }, 50);
+}
+
+// Inicializa contadores
+document.addEventListener('DOMContentLoaded', () => {
+    animateCounter('count-agendamentos', 12);
+    animateCounter('count-clientes', 35);
+    animateCounter('count-pagamentos', 20);
+    animateCounter('count-tatuagens', 50);
+});
+
+// -----------------------------
+// Micro-feedback ao clicar em cards
+// -----------------------------
+const cards = document.querySelectorAll('.card');
+cards.forEach(card => {
+    card.addEventListener('mousedown', () => {
+        card.style.transform = 'scale(0.97)';
+    });
+    card.addEventListener('mouseup', () => {
+        card.style.transform = 'scale(1)';
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'scale(1)';
+    });
+});
+
+// -----------------------------
+// Função opcional: alternar sidebar mobile
+// -----------------------------
+const sidebar = document.querySelector('.sidebar');
+if (window.innerWidth <= 992) {
+    sidebar.style.flexDirection = 'row';
+    sidebar.style.overflowX = 'auto';
+}

@@ -1,0 +1,43 @@
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/appointments")
+public class AppointmentController {
+
+    private final AppointmentService appointmentService;
+
+    // CREATE
+    @PostMapping
+    public Appointment salvar(@Valid @RequestBody Appointment appointment) {
+        return appointmentService.createAppointment(appointment);
+    }
+
+    // READ ALL
+    @GetMapping
+    public List<Appointment> buscarTodos() {
+        return appointmentService.getAllAppointments();
+    }
+
+    // READ BY ID
+    @GetMapping("/{id}")
+    public Appointment buscarPorId(@PathVariable Long id) {
+        return appointmentService.getAppointmentById(id)
+                .orElseThrow(() -> 
+                    new RuntimeException("Appointment não encontrado com id: " + id)
+                );
+    }
+
+    // UPDATE
+    @PutMapping("/{id}")
+    public Appointment atualizarPorId(
+            @PathVariable Long id,
+            @Valid @RequestBody Appointment appointmentAtualizado) {
+
+        return appointmentService.updateAppointmentById(id, appointmentAtualizado);
+    }
+
+    // DELETE
+    @DeleteMapping("/{id}")
+    public void deleteAppointmentById(@PathVariable Long id) {
+        appointmentService.deleteAppointmentById(id);
+    }
+}

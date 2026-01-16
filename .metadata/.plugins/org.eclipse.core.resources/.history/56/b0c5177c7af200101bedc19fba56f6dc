@@ -1,0 +1,121 @@
+/* =========================
+   GOOGLE FONTS (SEGURAS)
+========================= */
+@import
+	url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap')
+	;
+
+/* =========================
+   RESET
+========================= */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Montserrat', sans-serif;
+	background-color: #ffffff;
+	color: #333;
+	line-height: 1.6;
+}
+
+/* =========================
+   HEADER / NAVBAR
+========================= */
+header {
+	background-color: #4b2a4f;
+	padding: 15px 0;
+}
+
+.navbar {
+	max-width: 1200px;
+	margin: auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.navbar a {
+	color: #fff;
+	text-decoration: none;
+	margin-left: 20px;
+	font-weight: 500;
+}
+
+.navbar a:hover {
+	opacity: 0.8;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+	width: 100%;
+	height: 420px;
+	background-image: url('../img/banner.jpg');
+	background-size: cover;
+	background-position: center;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section {
+	padding: 80px 20px;
+	max-width: 1200px;
+	margin: auto;
+}
+
+section h2 {
+	font-family: 'Playfair Display', serif;
+	font-size: 32px;
+	margin-bottom: 10px;
+	text-align: center;
+}
+
+section p {
+	text-align: center;
+	max-width: 700px;
+	margin: 0 auto 40px;
+}
+
+/* =========================
+   CONTATO / CARDS
+========================= */
+.contact-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 30px;
+}
+
+.contact-card {
+	background-color: #fff;
+	border-radius: 12px;
+	padding: 30px 20px;
+	text-align: center;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.contact-card img {
+	width: 48px;
+	height: 48px;
+	margin-bottom: 15px;
+}
+
+.contact-card h3 {
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+.contact-card a {
+	color: #4b2a4f;
+	text-decoration: none;
+	font-weight: 500;
+}
+/
+*
+ 
+=================
+*

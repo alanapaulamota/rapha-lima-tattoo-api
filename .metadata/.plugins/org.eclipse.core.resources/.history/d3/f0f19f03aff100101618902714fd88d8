@@ -1,0 +1,106 @@
+const API_URL = "http://localhost:8080/clients"; // ajuste se necessário
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadClients();
+
+    // Submit do formulário de novo cliente
+    const clientForm = document.querySelector("#clientModal form");
+    clientForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const nome = clientForm.querySelector('input[type="text"]').value;
+        const telefone = clientForm.querySelectorAll('input')[1].value;
+        const email = clientForm.querySelector('input[type="email"]').value;
+
+        const newClient = { nome, telefone, email };
+
+        fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newClient)
+        })
+            .then(response => {
+                if (!response.ok) throw new Error("Erro ao salvar cliente");
+                return response.json();
+            })
+            .then(client => {
+                showMessage("Cliente salvo com sucesso!", "success");
+                clientForm.reset();
+                const modal = bootstrap.Modal.getInstance(document.getElementById("clientModal"));
+                modal.hide();
+                loadClients(); // Atualiza tabela
+            })
+            .catch(err => showMessage(err.message, "danger"));
+    });
+});
+
+// Função para carregar clientes e renderizar tabela
+function loadClients() {
+    fetch(API_URL)
+        .then(response => {
+            if (!response.ok) throw new Error("Erro ao buscar clientes");
+            return response.json();
+        })
+        .then(clients => renderClients(clients))
+        .catch(err => showMessage(err.message, "danger"));
+}
+
+// Renderiza clientes na tabela
+function renderClients(clients) {
+    const tbody = document.getElementById("clientsTableBody");
+    tbody.innerHTML = "";
+
+    clients.forEach(client => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${client.nome}</td>
+            <td>${client.telefone}</td>
+            <td>${client.email}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-secondary edit-btn">Editar</button>
+                <button class="btn btn-sm btn-outline-danger delete-btn">Excluir</button>
+            </td>
+        `;
+
+        // Botão excluir
+        tr.querySelector(".delete-btn").addEventListener("click", () => {
+            if (confirm(`Deseja realmente excluir ${client.nome}?`)) {
+                fetch(`${API_URL}/${client.id}`, { method: "DELETE" })
+                    .then(res => {
+                        if (!res.ok) throw new Error("Erro ao excluir cliente");
+                        showMessage("Cliente excluído com sucesso!", "success");
+                        loadClients();
+                    })
+                    .catch(err => showMessage(err.message, "danger"));
+            }
+        });
+
+        tbody.appendChild(tr);
+    });
+}
+
+// Mostra mensagem temporária
+function showMessage(text, type = "success") {
+    let msgDiv = document.getElementById("messageDiv");
+
+    // Cria div se não existir
+    if (!msgDiv) {
+        msgDiv = document.createElement("div");
+        msgDiv.id = "messageDiv";
+        msgDiv.style.position = "fixed";
+        msgDiv.style.top = "20px";
+        msgDiv.style.right = "20px";
+        msgDiv.style.zIndex = "1055";
+        document.body.appendChild(msgDiv);
+    }
+
+    msgDiv.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        ${text}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>`;
+
+    // Desaparece após 3s
+    setTimeout(() => {
+        const alertEl = bootstrap.Alert.getOrCreateInstance(msgDiv.querySelector(".alert"));
+        alertEl.close();
+    }, 3000);
+}

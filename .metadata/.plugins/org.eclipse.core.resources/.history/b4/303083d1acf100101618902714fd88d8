@@ -1,0 +1,86 @@
+const API_URL = "http://localhost:8080/clients";
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadClients();
+
+    // Formulário do modal
+    const clientForm = document.querySelector("#clientModal form");
+    clientForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        createClient();
+    });
+});
+
+function loadClients() {
+    fetch(API_URL)
+        .then(response => {
+            if (!response.ok) throw new Error("Erro ao buscar clientes");
+            return response.json();
+        })
+        .then(clients => renderClients(clients))
+        .catch(error => console.error(error));
+}
+
+function renderClients(clients) {
+    const tbody = document.querySelector("#clientsTableBody");
+    tbody.innerHTML = "";
+
+    clients.forEach(client => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${client.nome}</td>
+            <td>${client.telefone}</td>
+            <td>${client.email}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-secondary" onclick="editClient(${client.id})">Editar</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteClient(${client.id})">Excluir</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function createClient() {
+    const nome = document.querySelector("#clientModal input[type='text']").value;
+    const telefone = document.querySelector("#clientModal input[type='text']:nth-of-type(2)").value;
+    const email = document.querySelector("#clientModal input[type='email']").value;
+
+    fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome, telefone, email })
+    })
+        .then(response => {
+            if (!response.ok) throw new Error("Erro ao criar cliente");
+            return response.json();
+        })
+        .then(() => {
+            // Fecha modal
+            const modalEl = document.getElementById("clientModal");
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            modal.hide();
+
+            // Limpa campos
+            document.querySelector("#clientModal form").reset();
+
+            // Atualiza tabela
+            loadClients();
+        })
+        .catch(error => console.error(error));
+}
+
+function deleteClient(id) {
+    if (!confirm("Deseja realmente excluir este cliente?")) return;
+
+    fetch(`${API_URL}/${id}`, { method: "DELETE" })
+        .then(response => {
+            if (!response.ok) throw new Error("Erro ao excluir cliente");
+            loadClients();
+        })
+        .catch(error => console.error(error));
+}
+
+// Placeholder para editar
+function editClient(id) {
+    alert("Função de editar ainda não implementada");
+}

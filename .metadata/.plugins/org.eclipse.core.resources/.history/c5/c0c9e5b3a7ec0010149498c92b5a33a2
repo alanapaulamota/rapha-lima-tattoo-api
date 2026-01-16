@@ -1,0 +1,65 @@
+package com.example.tattoo.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.tattoo.model.Client;
+import com.example.tattoo.model.User;
+import com.example.tattoo.service.ClientService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+@RestController
+public class ClientController {
+
+	private ClientService clientService;
+
+	@RequestMapping("/clients")
+	public String ClientsPrincipal() {
+		{
+			return "api funcionando";
+		}
+
+	}
+
+	@PostMapping("/clients")
+	public Client salvar(@Valid @RequestBody Client client) {
+		return clientService.createClient(client);
+
+	}
+
+	@GetMapping("/clients")
+	public List<Client> buscarTodos() {
+		return clientService.getAllClients();
+	}
+
+	@GetMapping("/clients/{id}")
+	public User clientService(@PathVariable Long id) {
+		return clientService.getClientById(id).orElse(null);
+	}
+
+	@PutMapping("/clients/{id}")
+	public User atualizarPorId(@PathVariable Long id, @RequestBody Client clientAtualizado) {
+		return clientService.updateClientById(id, clientAtualizado);
+	}
+
+	@DeleteMapping("/clients/{id}")
+	public void deleteUserById(@PathVariable Long id) {
+		clientService.deleteClientById(id);
+	}
+
+	public ClientService getClientService() {
+		return clientService;
+	}
+
+}

@@ -1,0 +1,166 @@
+/* -----------------------------
+   Geral
+------------------------------ */
+body {
+	font-family: 'Slegue Spartan', sans-serif;
+	background-color: #f8f9fa;
+	margin: 0;
+	padding: 0;
+	color: #353b45;
+}
+
+/* -----------------------------
+   Sidebar
+------------------------------ */
+.sidebar {
+	height: 100vh;
+	width: 260px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	background-color: #482c44;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	padding-top: 30px;
+	transition: 0.3s;
+	z-index: 1000;
+}
+
+.sidebar h2 {
+	font-family: 'Pompiere', cursive;
+	font-size: 2rem;
+	text-align: center;
+	margin-bottom: 2rem;
+}
+
+.sidebar a {
+	padding: 15px 20px;
+	font-weight: 600;
+	color: #fff;
+	margin-bottom: 5px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	transition: 0.3s;
+}
+
+.sidebar a i {
+	font-size: 1.4rem;
+}
+
+.sidebar a:hover, .sidebar a.active {
+	background-color: #353b45;
+	color: #ffc107;
+}
+
+/* -----------------------------
+   Main
+------------------------------ */
+.main {
+	margin-left: 260px;
+	padding: 30px;
+}
+
+.main h1 {
+	font-family: 'Pompiere', cursive;
+	color: #482c44;
+	margin-bottom: 30px;
+}
+
+/* -----------------------------
+   Dashboard Cards
+------------------------------ */
+.dashboard-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 25px;
+}
+
+.card.summary-card {
+	background-color: #fff;
+	border-radius: 1.5rem;
+	padding: 25px 20px;
+	box-shadow: 0 8px 20px rgba(72, 44, 68, 0.15);
+	transition: all 0.3s ease;
+	text-align: center;
+}
+
+.card.summary-card:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 15px 30px rgba(72, 44, 68, 0.25);
+}
+
+.card.summary-card i {
+	font-size: 3rem;
+	color: #ffc107;
+	margin-bottom: 12px;
+}
+
+.card.summary-card h3 {
+	font-family: 'Pompiere', cursive;
+	font-size: 1.6rem;
+	color: #482c44;
+	margin-bottom: 8px;
+}
+
+.card.summary-card p {
+	font-size: 1rem;
+	color: #353b45;
+}
+
+.card.summary-card .count {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #482c44;
+	margin-bottom: 15px;
+}
+
+/* Charts */
+.charts-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 25px;
+	margin-top: 30px;
+}
+
+.chart-card {
+	background-color: #fff;
+	border-radius: 1.5rem;
+	padding: 20px;
+	box-shadow: 0 8px 20px rgba(72, 44, 68, 0.15);
+}
+
+/* -----------------------------
+   Responsividade
+------------------------------ */
+@media ( max-width : 992px) {
+	.main {
+		margin-left: 0;
+		padding: 20px;
+	}
+	.sidebar {
+		width: 100%;
+		height: auto;
+		position: relative;
+		flex-direction: row;
+		overflow-x: auto;
+	}
+	.sidebar h2 {
+		display: none;
+	}
+	.dashboard-cards {
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 15px;
+	}
+	.charts-container {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media ( max-width : 576px) {
+	.dashboard-cards {
+		grid-template-columns: 1fr;
+	}
+}

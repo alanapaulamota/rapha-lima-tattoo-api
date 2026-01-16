@@ -1,0 +1,57 @@
+package com.example.tattoo.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.example.tattoo.model.Tattoo;
+import com.example.tattoo.repository.TattooRepository;
+
+import jakarta.persistence.EntityNotFoundException;
+
+public class TattooService {
+
+	public TattooRepository TattooRepository;
+
+	public TattooService(TattooRepository TattooRepository) {
+		this.TattooRepository = TattooRepository;
+	}
+
+	public List<Tattoo> getAllTattoos() {
+		return TattooRepository.findAll();
+	}
+
+	public Tattoo getTattooById(Long id) {
+		return TattooRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Tattoo não encontrado com id: " + id));
+	}
+
+	public Tattoo createTattoo(Tattoo Tattoo) {
+		return TattooRepository.save(Tattoo);
+	}
+
+	public Tattoo updateTattooById(Long id, Tattoo TattooAtualizado) {
+		Optional<Tattoo> TattooExistente = Optional.ofNullable(TattooRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Tattooe não encontrado com id: " + id)));
+		if (TattooExistente.isPresent()) {
+			Tattoo u = TattooExistente.get();
+			u.setNomeServico(TattooAtualizado.getNomeServico());
+			u.setPreco(TattooAtualizado.getPreco());
+			u.setDescricao(TattooAtualizado.getDescricao());
+			u.setDuracaoEmMinutos(TattooAtualizado.getDuracaoEmMinutos());
+
+			return TattooRepository.save(u);
+		} else
+
+		{
+			return null;
+		}
+	}
+
+	public void deleteTattooById(Long id) {
+		if (!TattooRepository.existsById(id)) {
+			throw new EntityNotFoundException("Tattoo não encontrado com id: " + id);
+		}
+		TattooRepository.deleteById(id);
+	}
+
+}

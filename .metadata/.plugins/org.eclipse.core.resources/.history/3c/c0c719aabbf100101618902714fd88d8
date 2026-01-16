@@ -1,0 +1,79 @@
+// Dark Mode
+document.querySelectorAll('#toggle-dark').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+    });
+});
+
+// -----------------------------
+// Dark Mode
+// -----------------------------
+const darkToggle = document.getElementById('toggle-dark');
+darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+
+    // Alterar cores da tabela
+    const table = document.getElementById('appointments-table');
+    if (document.body.classList.contains('dark-mode')) {
+        table.classList.add('table-dark-mode');
+    } else {
+        table.classList.remove('table-dark-mode');
+    }
+});
+
+// -----------------------------
+// Colorir status
+// -----------------------------
+function colorStatus() {
+    const rows = document.querySelectorAll('#appointments-table tbody tr');
+    rows.forEach(row => {
+        const statusCell = row.cells[4]; // coluna Status
+        const status = statusCell.textContent.trim().toLowerCase();
+        if (status === 'confirmado') {
+            statusCell.style.color = '#482c44'; // cor principal
+            statusCell.style.fontWeight = '600';
+        } else if (status === 'pendente') {
+            statusCell.style.color = '#f777e5'; // rosa
+            statusCell.style.fontWeight = '600';
+        } else if (status === 'cancelado') {
+            statusCell.style.color = '#c0392b'; // vermelho
+            statusCell.style.fontWeight = '600';
+        }
+    });
+}
+colorStatus();
+
+// -----------------------------
+// Pesquisa em tempo real
+// -----------------------------
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', () => {
+    const filter = searchInput.value.toLowerCase();
+    const rows = document.querySelectorAll('#appointments-table tbody tr');
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+    });
+});
+
+
+// Filtro de pesquisa
+document.querySelectorAll('#search').forEach(input => {
+    input.addEventListener('keyup', function() {
+        const table = this.nextElementSibling.querySelector('table');
+        const filter = this.value.toLowerCase();
+        const rows = table.getElementsByTagName('tr');
+
+        for (let i = 1;i < rows.length;i++) {
+            const cells = rows[i].getElementsByTagName('td');
+            let match = false;
+            for (let j = 0;j < cells.length;j++) {
+                if (cells[j].textContent.toLowerCase().includes(filter)) {
+                    match = true;
+                    break;
+                }
+            }
+            rows[i].style.display = match ? '' : 'none';
+        }
+    });
+});

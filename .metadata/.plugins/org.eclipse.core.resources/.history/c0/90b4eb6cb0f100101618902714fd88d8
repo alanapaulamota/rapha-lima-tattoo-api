@@ -1,0 +1,32 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const menuItems = document.querySelectorAll(".menu li");
+    const sections = document.querySelectorAll(".admin-section, .home");
+
+    menuItems.forEach(item => {
+        item.addEventListener("click", () => {
+            // Toggle active menu
+            menuItems.forEach(i => i.classList.remove("active"));
+            item.classList.add("active");
+
+            // Mostrar seção correspondente
+            const target = item.dataset.section;
+            sections.forEach(s => s.classList.add("d-none"));
+            document.getElementById(target).classList.remove("d-none");
+        });
+    });
+
+    // Inicial: mostrar home
+    sections.forEach(s => s.classList.add("d-none"));
+    document.getElementById("dashboard-home").classList.remove("d-none");
+
+    // Logout (placeholder)
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+        alert("Logout realizado!");
+    });
+
+    // Placeholder: carregar totais (depois pode pegar do backend)
+    document.getElementById("totalClients").textContent = 12;
+    document.getElementById("totalTattoos").textContent = 34;
+    document.getElementById("totalProducts").textContent = 7;
+    document.getElementById("totalAppointments").textContent = 21;
+});

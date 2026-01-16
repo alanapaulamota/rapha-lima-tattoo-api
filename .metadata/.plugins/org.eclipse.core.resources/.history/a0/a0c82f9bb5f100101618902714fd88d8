@@ -1,0 +1,122 @@
+// -----------------------------
+// Seções da Dashboard
+// -----------------------------
+const sections = document.querySelectorAll('.dashboard-section');
+const sidebarLinks = document.querySelectorAll('.sidebar a');
+
+sidebarLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // Remove active de todos
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        sections.forEach(sec => sec.style.display = 'none');
+
+        // Ativa o clicado
+        this.classList.add('active');
+        const sectionId = this.dataset.section;
+        document.getElementById(sectionId).style.display = 'grid';
+    });
+});
+
+// -----------------------------
+// Contadores Dinâmicos (Exemplo)
+// -----------------------------
+const counts = {
+    agendamentos: 12,
+    clientes: 35,
+    pagamentos: 20,
+    tatuagens: 50
+};
+
+for (const key in counts) {
+    const el = document.getElementById(`count-${key}`);
+    if (el) {
+        animateCounter(el, counts[key]);
+    }
+}
+
+function animateCounter(element, endValue) {
+    let startValue = 0;
+    const duration = 1000;
+    const increment = endValue / (duration / 20);
+
+    const counter = setInterval(() => {
+        startValue += increment;
+        if (startValue >= endValue) {
+            element.innerText = endValue;
+            clearInterval(counter);
+        } else {
+            element.innerText = Math.floor(startValue);
+        }
+    }, 20);
+}
+
+// -----------------------------
+// Gráficos com Chart.js
+// -----------------------------
+const chartData = {
+    labels: ['Agendamentos', 'Clientes', 'Pagamentos', 'Tatuagens'],
+    datasets: [{
+        label: 'Quantidade',
+        data: [counts.agendamentos, counts.clientes, counts.pagamentos, counts.tatuagens],
+        backgroundColor: ['#482c44', '#6f4a7a', '#a67fb5', '#c9a9d6']
+    }]
+};
+
+const canvasContainer = document.createElement('div');
+canvasContainer.style.marginTop = '40px';
+canvasContainer.innerHTML = `<canvas id="dashboardChart"></canvas>`;
+document.querySelector('.main').appendChild(canvasContainer);
+
+const ctx = document.getElementById('dashboardChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: chartData,
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            },
+            title: {
+                display: true,
+                text: 'Resumo Geral do Dashboard',
+                font: { size: 20 }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 5
+                }
+            }
+        }
+    }
+});
+
+// -----------------------------
+// Função Extra: Modo Claro/Escuro
+// -----------------------------
+const darkModeToggle = document.createElement('button');
+darkModeToggle.innerText = '🌙 Modo Escuro';
+darkModeToggle.style.position = 'fixed';
+darkModeToggle.style.bottom = '20px';
+darkModeToggle.style.right = '20px';
+darkModeToggle.style.padding = '10px 15px';
+darkModeToggle.style.border = 'none';
+darkModeToggle.style.borderRadius = '12px';
+darkModeToggle.style.backgroundColor = '#482c44';
+darkModeToggle.style.color = '#fff';
+darkModeToggle.style.cursor = 'pointer';
+document.body.appendChild(darkModeToggle);
+
+darkModeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    if (document.body.classList.contains('dark-mode')) {
+        darkModeToggle.innerText = '☀️ Modo Claro';
+    } else {
+        darkModeToggle.innerText = '🌙 Modo Escuro';
+    }
+});

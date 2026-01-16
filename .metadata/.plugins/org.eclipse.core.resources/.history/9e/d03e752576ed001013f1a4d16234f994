@@ -1,0 +1,40 @@
+@RestController
+@RequestMapping("/clients")
+@RequiredArgsConstructor
+public class ClientController {
+
+    private final ClientService clientService;
+
+    // CREATE
+    @PostMapping
+    public Client salvar(@Valid @RequestBody Client client) {
+        return clientService.createClient(client);
+    }
+
+    // READ ALL
+    @GetMapping
+    public List<Client> buscarTodos() {
+        return clientService.getAllClients();
+    }
+
+    // READ BY ID
+    @GetMapping("/{id}")
+    public Client buscarPorId(@PathVariable Long id) {
+        return clientService.getClientById(id);
+    }
+
+    // UPDATE
+    @PutMapping("/{id}")
+    public Client atualizarPorId(
+            @PathVariable Long id,
+            @Valid @RequestBody Client clientAtualizado) {
+
+        return clientService.updateClientById(id, clientAtualizado);
+    }
+
+    // DELETE
+    @DeleteMapping("/{id}")
+    public void deleteClientById(@PathVariable Long id) {
+        clientService.deleteClientById(id);
+    }
+}

@@ -1,0 +1,28 @@
+// Alterna seções no dashboard
+const links = document.querySelectorAll('.sidebar nav a');
+const sections = document.querySelectorAll('.dashboard-section');
+
+links.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        // Remove active da sidebar
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+
+        // Mostra a seção correspondente
+        const sectionId = link.getAttribute('data-section');
+        sections.forEach(sec => {
+            if (sec.id === sectionId) {
+                sec.classList.add('active-section');
+            } else {
+                sec.classList.remove('active-section');
+            }
+        });
+    });
+});
+
+// Inicial: deixa Agendamentos visível
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.sidebar nav a.active').click();
+});

@@ -1,0 +1,74 @@
+// -----------------------------
+// Seções do Dashboard
+// -----------------------------
+const sidebarLinks = document.querySelectorAll('.sidebar a');
+const sections = document.querySelectorAll('.dashboard-section');
+
+sidebarLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const target = link.getAttribute('data-section');
+        sections.forEach(sec => sec.style.display = sec.id === target ? 'grid' : 'none');
+    });
+});
+
+// -----------------------------
+// Notificações
+// -----------------------------
+const notifications = {
+    agendamentos: 3,
+    clientes: 5,
+    pagamentos: 2,
+    tatuagens: 0
+};
+
+document.querySelectorAll('.dashboard-cards .card').forEach(card => {
+    const id = card.dataset.id;
+    if (notifications[id] && notifications[id] > 0) {
+        const badge = document.createElement('div');
+        badge.classList.add('notification');
+        badge.innerText = notifications[id];
+        card.appendChild(badge);
+    }
+});
+
+// -----------------------------
+// Dark Mode Toggle
+// -----------------------------
+const toggleDark = document.getElementById('toggle-dark');
+toggleDark.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});
+
+// -----------------------------
+// Chart.js
+// -----------------------------
+function createChart(canvasId, labels, data, type='bar', colors=[]) {
+    const ctx = document.getElementById(canvasId).getContext('2d');
+    new Chart(ctx, {
+        type: type,
+        data: {
+            labels: labels,
+            datasets: [{
+                label: '',
+                data: data,
+                backgroundColor: colors.length ? colors : ['#482c44','#f777e5','#353b45','#ff6b6b'],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+}
+
+// Criação de mini-gráficos
+createChart('chart-agendamentos', ['Hoje', 'Ontem', 'Semana'], [5,3,4], 'bar');
+createChart('chart-clientes', ['Novos', 'Ativos', 'Inativos'], [5,20,10], 'pie', ['#482c44','#353b45','#f777e5']);
+createChart('chart-pagamentos', ['Pagos', 'Pendentes'], [18,2], 'doughnut', ['#482c44','#f777e5']);
+createChart('chart-tatuagens', ['Coloridas', 'PB'], [30,20], 'bar');

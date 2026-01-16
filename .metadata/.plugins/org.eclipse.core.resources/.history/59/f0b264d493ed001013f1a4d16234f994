@@ -1,0 +1,250 @@
+/* -----------------------------
+   Geral
+------------------------------ */
+body {
+  font-family: 'Media Libre Baskerville', serif;
+  color: #353b45;
+  line-height: 1.6;
+  background-color: #f777e5;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* -----------------------------
+   Navbar
+------------------------------ */
+.navbar {
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+  z-index: 999;
+  background-color: #482c44;
+}
+
+.navbar-brand {
+  font-family: 'Pompiere', cursive;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #f777e5;
+}
+
+.nav-link {
+  font-family: 'Slegue Spartan', sans-serif;
+  font-weight: 500;
+  margin-left: 1rem;
+  color: #f777e5;
+}
+
+.nav-link:hover {
+  color: #ff4081;
+}
+
+/* -----------------------------
+   Hero / Home
+------------------------------ */
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  height: 100vh;
+}
+
+.hero h1 {
+  font-family: 'Pompiere', cursive;
+  font-size: 4rem;
+  font-weight: 700;
+  color: #482c44;
+}
+
+.hero p {
+  font-family: 'Media Libre Baskerville', serif;
+  font-size: 1.5rem;
+  margin-top: 0.5rem;
+  color: #353b45;
+}
+
+.btn-accent {
+  font-family: 'Slegue Spartan', sans-serif;
+  background-color: #482c44;
+  color: #f777e5;
+  border-radius: 50px;
+  padding: 0.75rem 2rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+  background-color: #353b45;
+  color: #f777e5;
+}
+
+/* -----------------------------
+   Seção Sobre
+------------------------------ */
+.about img {
+  border-radius: 0.5rem;
+  border: 3px solid #482c44;
+}
+
+.about h2 {
+  font-family: 'Pompiere', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #482c44;
+}
+
+.about p {
+  font-family: 'Media Libre Baskerville', serif;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #353b45;
+}
+
+/* -----------------------------
+   Serviços
+------------------------------ */
+.services .section-title {
+  font-family: 'Pompiere', cursive;
+  margin-bottom: 2rem;
+  color: #482c44;
+}
+
+.service-card {
+  font-family: 'Slegue Spartan', sans-serif;
+  background-color: #f777e5;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  text-align: center;
+  border: 2px solid #482c44;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(72, 44, 68, 0.4);
+}
+
+.service-card h4 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #482c44;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: #353b45;
+}
+
+/* -----------------------------
+   Portfólio
+------------------------------ */
+.portfolio .section-title {
+  font-family: 'Pompiere', cursive;
+  margin-bottom: 2rem;
+  color: #482c44;
+}
+
+.portfolio-filters {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.portfolio-filters li {
+  font-family: 'Slegue Spartan', sans-serif;
+  cursor: pointer;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  background: #f777e5;
+  font-weight: 500;
+  color: #353b45;
+  transition: all 0.3s ease;
+}
+
+.portfolio-filters li.filter-active,
+.portfolio-filters li:hover {
+  background: #482c44;
+  color: #f777e5;
+}
+
+.portfolio-item {
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.portfolio-item img {
+  border-radius: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.portfolio-item img:hover {
+  transform: scale(1.05);
+  border: 2px solid #482c44;
+}
+
+/* -----------------------------
+   Contato
+------------------------------ */
+.contact p {
+  font-family: 'Media Libre Baskerville', serif;
+}
+
+.contact p a {
+  font-family: 'Slegue Spartan', sans-serif;
+  color: #482c44;
+  font-weight: 500;
+}
+
+.contact p a:hover {
+  color: #353b45;
+}
+
+/* -----------------------------
+   Footer
+------------------------------ */
+footer {
+  font-family: 'Slegue Spartan', sans-serif;
+  background-color: #353b45;
+  color: #f777e5;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+/* -----------------------------
+   Responsividade
+------------------------------ */
+@media (max-width: 991px) {
+  .nav-link {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+  .hero h1 {
+    font-size: 3rem;
+  }
+  .hero p {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+}

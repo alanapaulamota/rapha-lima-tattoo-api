@@ -1,0 +1,56 @@
+body, html {
+	margin: 0;
+	padding: 0;
+	font-family: 'Slegue Spartan', sans-serif;
+	background-color: #f4f4f9;
+}
+
+.dashboard {
+	display: flex;
+	min-height: 100vh;
+}
+
+.sidebar {
+	width: 220px;
+	background-color: #482c44;
+	min-height: 100vh;
+}
+
+.sidebar-header h2 {
+	font-family: 'Pompiere', cursive;
+	font-size: 1.8rem;
+}
+
+.menu li {
+	padding: 15px 20px;
+	cursor: pointer;
+	font-weight: 600;
+	transition: 0.3s;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.menu li:hover, .menu li.active {
+	background-color: #353b45;
+}
+
+.main-content {
+	flex: 1;
+}
+
+.card-dashboard {
+	background-color: #fff;
+	border-radius: 15px;
+	box-shadow: 0 6px 18px rgba(72, 44, 68, 0.15);
+	transition: 0.3s;
+}
+
+.card-dashboard:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 12px 25px rgba(72, 44, 68, 0.2);
+}
+
+.admin-section {
+	margin-top: 20px;
+}

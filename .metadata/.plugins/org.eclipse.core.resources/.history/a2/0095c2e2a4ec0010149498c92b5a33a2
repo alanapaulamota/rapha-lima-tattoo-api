@@ -1,0 +1,28 @@
+package com.example.tattoo.controller;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.tattoo.service.ClientService;
+
+@RestController
+public class ClientController {
+
+	private ClientService clientService;
+
+	@RequestMapping("/clients")
+	public String ClientsPrincipal() {
+		{
+			return "api funcionando";
+		}
+
+	}
+
+	public ClientService getClientService() {
+		return clientService;
+	}
+
+	public void setClientService(ClientService clientService) {
+		this.clientService = clientService;
+	}
+}

@@ -1,0 +1,43 @@
+package com.example.demo.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+@RestController
+public class UserController {
+    private final UserRepository userRepository;
+
+    @RequestMapping("/home")
+    public String homePrincipal() {
+        return "api funcionando";
+    }
+
+    @PostMapping("/usuarios")
+    public User salvar(@RequestBody User usuario) {
+        return userRepository.save(usuario);
+
+    }
+
+    @GetMapping("/usuarios")
+    public List<User> buscarTodos() {
+        return userRepository.findAll();
+    }
+
+    @GetMapping("/usuarios/{id}")
+    public User buscarPorId(@PathVariable Long id) {
+        return userRepository.findById(id).orElse(null);
+    }
+
+}

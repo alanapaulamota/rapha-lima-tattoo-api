@@ -1,0 +1,43 @@
+// -----------------------------
+// Seções do Dashboard
+// -----------------------------
+const sidebarLinks = document.querySelectorAll('.sidebar a');
+const sections = document.querySelectorAll('.dashboard-section');
+
+sidebarLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const target = link.getAttribute('data-section');
+        sections.forEach(sec => sec.style.display = sec.id === target ? 'grid' : 'none');
+    });
+});
+
+// -----------------------------
+// Notificações
+// -----------------------------
+const notifications = {
+    agendamentos: 3,  // atrasados
+    clientes: 5,      // novos
+    pagamentos: 2,    // pendentes
+    tatuagens: 0
+};
+
+document.querySelectorAll('.dashboard-cards .card').forEach(card => {
+    const id = card.dataset.id;
+    if (notifications[id] && notifications[id] > 0) {
+        const badge = document.createElement('div');
+        badge.classList.add('notification');
+        badge.innerText = notifications[id];
+        card.appendChild(badge);
+    }
+});
+
+// -----------------------------
+// Dark Mode Toggle
+// -----------------------------
+const toggleDark = document.getElementById('toggle-dark');
+toggleDark.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});

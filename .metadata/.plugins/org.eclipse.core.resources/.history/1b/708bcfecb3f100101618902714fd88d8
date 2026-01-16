@@ -1,0 +1,78 @@
+// Sidebar navegação
+const links = document.querySelectorAll('.sidebar a');
+const sections = document.querySelectorAll('.dashboard-section');
+
+links.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        const section = link.dataset.section;
+        sections.forEach(s => {
+            s.style.display = (s.id === section) ? 'block' : 'none';
+        });
+    });
+});
+
+// Contadores animados
+const counters = document.querySelectorAll('.count');
+counters.forEach(counter => {
+    const updateCount = () => {
+        const target = +counter.getAttribute('data-count');
+        const count = +counter.innerText;
+        const increment = Math.ceil(target / 100);
+
+        if (count < target) {
+            counter.innerText = count + increment;
+            setTimeout(updateCount, 20);
+        } else {
+            counter.innerText = target;
+        }
+    };
+    updateCount();
+});
+
+// Charts
+const ctxAgend = document.getElementById('chart-agendamentos').getContext('2d');
+const chartAgend = new Chart(ctxAgend, {
+    type: 'line',
+    data: {
+        labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+        datasets: [{
+            label: 'Agendamentos',
+            data: [2, 3, 1, 4, 1, 1, 0],
+            borderColor: '#482c44',
+            backgroundColor: 'rgba(72,44,68,0.2)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#ffc107'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, precision: 0 }
+        }
+    }
+});
+
+const ctxClientes = document.getElementById('chart-clientes').getContext('2d');
+const chartClientes = new Chart(ctxClientes, {
+    type: 'bar',
+    data: {
+        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+        datasets: [{
+            label: 'Novos Clientes',
+            data: [3, 5, 2, 6, 4, 7],
+            backgroundColor: '#482c44'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, precision: 0 }
+        }
+    }
+});

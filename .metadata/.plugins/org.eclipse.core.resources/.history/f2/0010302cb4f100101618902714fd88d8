@@ -1,0 +1,102 @@
+/* -----------------------------
+   Botões rápidos nos cards
+------------------------------ */
+.card-actions {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+.card-actions button {
+	background: #482c44;
+	color: #fff;
+	border: none;
+	border-radius: 50%;
+	padding: 8px;
+	cursor: pointer;
+	transition: 0.3s;
+	font-size: 1rem;
+}
+
+.card-actions button:hover {
+	background: #353b45;
+	color: #ffc107;
+}
+
+/* -----------------------------
+   Notificações
+------------------------------ */
+.dashboard-alerts {
+	position: fixed;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	z-index: 1100;
+}
+
+.alert {
+	background: #fff;
+	padding: 10px 15px;
+	border-radius: 12px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #482c44;
+	transition: 0.3s;
+}
+
+.alert.new {
+	background: #ffc107;
+	color: #482c44;
+}
+
+/* -----------------------------
+   Dark/Light Theme
+------------------------------ */
+.theme-toggle {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	display: flex;
+	gap: 10px;
+	cursor: pointer;
+}
+
+body.dark-theme {
+	background-color: #1c1c1c;
+	color: #f0f0f0;
+}
+
+body.dark-theme .sidebar {
+	background-color: #2c1a2c;
+}
+
+body.dark-theme .card, body.dark-theme .chart-card {
+	background-color: #2c2c2c;
+	color: #f0f0f0;
+}
+
+body.dark-theme .card-actions button {
+	background-color: #2c1a2c;
+	color: #ffc107;
+}
+
+body.dark-theme .card-actions button:hover {
+	background-color: #482c44;
+	color: #ffc107;
+}
+
+body.dark-theme .dashboard-alerts .alert {
+	background-color: #353535;
+	color: #ffc107;
+}
+
+body.dark-theme .dashboard-alerts .alert.new {
+	background-color: #ffc107;
+	color: #482c44;
+}

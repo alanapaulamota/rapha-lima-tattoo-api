@@ -1,0 +1,53 @@
+body {
+	font-family: 'Slegue Spartan', sans-serif;
+	background-color: #f5f5f5;
+	color: #353b45;
+	margin: 0;
+	padding: 0;
+}
+
+.container h1 {
+	font-family: 'Pompiere', cursive;
+	color: #482c44;
+}
+
+/* Dark Mode */
+body.dark-mode {
+	background-color: #1e1e1e;
+	color: #f5f5f5;
+}
+
+body.dark-mode table {
+	color: #f5f5f5;
+}
+
+body.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+	background-color: #2c2c2c;
+}
+
+body.dark-mode .table-striped tbody tr:nth-of-type(even) {
+	background-color: #383838;
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+	background-color: #484848;
+}
+
+body.dark-mode .btn-primary, body.dark-mode .btn-danger {
+	filter: brightness(0.9);
+}
+
+/* Input de pesquisa */
+#search {
+	max-width: 400px;
+}
+
+/* Botões */
+.btn {
+	font-weight: 600;
+}
+
+/* Tabela responsiva */
+.table-responsive {
+	overflow-x: auto;
+}

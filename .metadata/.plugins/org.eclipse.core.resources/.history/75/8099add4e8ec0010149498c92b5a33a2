@@ -1,0 +1,61 @@
+package com.example.tattoo.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
+import com.example.tattoo.model.Address;
+import com.example.tattoo.repository.AddressRepository;
+
+import jakarta.persistence.EntityNotFoundException;
+
+@Service
+public class AddressService {
+
+	public AddressRepository AddressRepository;
+
+	public AddressService(AddressRepository AddressRepository) {
+		this.AddressRepository = AddressRepository;
+	}
+
+	public List<Address> getAllAddresss() {
+		return AddressRepository.findAll();
+	}
+
+	public Address getAddressById(Long id) {
+		return AddressRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Address não encontrado com id: " + id));
+	}
+
+	public Address createAddress(Address Address) {
+		return AddressRepository.save(Address);
+	}
+
+	public Address updateAddressById(Long id, Address AddressAtualizado) {
+		Optional<Address> AddressExistente = Optional.ofNullable(AddressRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Addresse não encontrado com id: " + id)));
+		if (AddressExistente.isPresent()) {
+			Address u = AddressExistente.get();
+			u.setBairro(AddressAtualizado.getBairro());
+			u.setCep(AddressAtualizado.getCep());
+			u.setCidade(AddressAtualizado.getCidade());
+			u.setNumero(AddressAtualizado.getNumero());
+			u.setRua(AddressAtualizado.getRua());
+
+			return AddressRepository.save(u);
+		} else
+
+		{
+			return null;
+		}
+	}
+
+	public void deleteAddressById(Long id) {
+		if (!AddressRepository.existsById(id)) {
+			throw new EntityNotFoundException("Address não encontrado com id: " + id);
+		}
+		AddressRepository.deleteById(id);
+	}
+
+}
